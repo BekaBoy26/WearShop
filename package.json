@@ -13,7 +13,8 @@
     "db:test": "tsx scripts/test-migrations.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:test-seed": "tsx scripts/test-seed.ts",
-    "db:test-products": "tsx scripts/test-products.ts"
+    "db:test-products": "tsx scripts/test-products.ts",
+    "catalog:test": "tsx scripts/test-catalog.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
