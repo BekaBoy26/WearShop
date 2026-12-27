@@ -59,11 +59,19 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.04em; margin: 0; }
 .catalog-heading p, .catalog-count { color: var(--muted); }
 .catalog-count { margin: 0 0 1rem; font-size: .95rem; }
 .product-card { scroll-margin-top: 1rem; }
+.back-link { display: inline-block; color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; }
+.product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.detail-gallery { display: grid; gap: .75rem; }
+.detail-image { position: relative; aspect-ratio: 1.15; border-radius: 1.2rem; overflow: hidden; background: #e9dfd1; }
+.detail-image img { object-fit: cover; }
+.detail-info h1 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.05em; margin: 0 0 1rem; }
+.detail-info > p:not(.price) { line-height: 1.55; }
+.detail-price { font-size: 1.5rem; }
 @media (max-width: 850px) {
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 700px) {
-  .hero, .about-section { grid-template-columns: 1fr; }
+  .hero, .about-section, .product-detail { grid-template-columns: 1fr; }
   .hero-image { min-height: 0; aspect-ratio: 1.5; }
   .home-section { margin-top: 2.5rem; }
   .product-grid { gap: .65rem; }

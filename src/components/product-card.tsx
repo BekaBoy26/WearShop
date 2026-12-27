@@ -6,7 +6,7 @@ export function formatPrice(price: number) {
   return new Intl.NumberFormat("ru-RU").format(price) + " сом";
 }
 
-export function ProductCard({ product, catalogLink = false }: { product: Product; catalogLink?: boolean }) {
+export function ProductCard({ product }: { product: Product }) {
   const discounted = product.oldPrice !== null && product.oldPrice > product.price;
   const content = (
     <>
@@ -25,8 +25,8 @@ export function ProductCard({ product, catalogLink = false }: { product: Product
     </>
   );
   return (
-    <article className="product-card" id={product.slug}>
-      {catalogLink ? <Link className="card-link" href={"/catalog#" + product.slug}>{content}</Link> : content}
+    <article className="product-card">
+      <Link className="card-link" href={"/catalog/" + encodeURIComponent(product.slug)}>{content}</Link>
     </article>
   );
 }

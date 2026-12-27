@@ -26,11 +26,11 @@ export default async function Home() {
       </section>
       {newProducts.length > 0 && <section className="home-section">
         <div className="section-heading"><h2>Новинки</h2><Link href="/catalog">Весь каталог</Link></div>
-        <div className="product-grid">{newProducts.map((product) => <ProductCard key={product.id} product={product} catalogLink />)}</div>
+        <div className="product-grid">{newProducts.map((product) => <ProductCard key={product.id} product={product} />)}</div>
       </section>}
       {discounts.length > 0 && <section className="home-section">
         <div className="section-heading"><h2>Со скидкой</h2></div>
-        <div className="product-grid">{discounts.map((product) => <ProductCard key={product.id} product={product} catalogLink />)}</div>
+        <div className="product-grid">{discounts.map((product) => <ProductCard key={product.id} product={product} />)}</div>
       </section>}
       <section className="home-section about-section" id="contacts">
         <div><h2>О магазине</h2><p>WearShop — семейный магазин одежды, обуви и аксессуаров в Бишкеке.</p></div>

@@ -31,3 +31,11 @@ export async function getProducts(): Promise<Product[]> {
   }
   return readProducts(getDb());
 }
+
+export async function getProduct(slug: string): Promise<Product | null> {
+  if (!slug) return null;
+  if (!process.env.DATABASE_URL) {
+    return (await getProducts()).find((product) => product.slug === slug) ?? null;
+  }
+  return (await readProducts(getDb(), slug))[0] ?? null;
+}
