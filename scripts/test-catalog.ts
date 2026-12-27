@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { getProducts } from "../src/db/products";
 import { filterCatalog } from "../src/lib/catalog-filter";
+import { whatsappOrderUrl } from "../src/lib/whatsapp-order";
 
 delete process.env.DATABASE_URL;
 const products = await getProducts();
@@ -11,4 +12,9 @@ assert.equal(filterCatalog(products, { category: "accessories", gender: "men" })
 assert.equal(filterCatalog(products, { category: "shoes", gender: "kids", search: "  КРОССОВКИ ", label: "sale" }).length, 1);
 assert.equal(filterCatalog(products, { category: "shoes", gender: "kids", label: "new" }).length, 0);
 assert.equal(filterCatalog(products, { category: "", gender: "", label: "new" }).length, 3);
+assert.equal(whatsappOrderUrl("", "Товар", "M", 100, "https://example.com"), null);
+assert.equal(whatsappOrderUrl("996555123456", "Товар", "", 100, "https://example.com"), null);
+const orderUrl = new URL(whatsappOrderUrl("+996 555 123456", "Товар", "M", 100, "https://example.com/catalog/item")!);
+assert.equal(orderUrl.pathname, "/996555123456");
+for (const value of ["Товар", "M", "100 сом", "https://example.com/catalog/item"]) assert.ok(orderUrl.searchParams.get("text")?.includes(value));
 console.log("Фильтры каталога проверены");

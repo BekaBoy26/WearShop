@@ -78,6 +78,14 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.04em; margin: 0; }
 .detail-info h1 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.05em; margin: 0 0 1rem; }
 .detail-info > p:not(.price) { line-height: 1.55; }
 .detail-price { font-size: 1.5rem; }
+.product-order { margin-top: 1.5rem; }
+.product-order fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+.product-order legend { font-weight: 700; margin-bottom: .7rem; }
+.size-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.size-option { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: .6rem; padding: .65rem .85rem; cursor: pointer; }
+.size-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+.size-option:disabled, .order-button:disabled { background: #e5e1db; color: #77716a; cursor: not-allowed; }
+.order-button { border: 0; cursor: pointer; }
 @media (max-width: 850px) {
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

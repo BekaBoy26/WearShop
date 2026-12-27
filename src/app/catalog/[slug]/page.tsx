@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct } from "@/db/products";
 import { formatPrice } from "@/components/product-card";
+import { ProductOrder } from "@/components/product-order";
+import { getStoreSettings } from "@/db/settings";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const product = await getProduct((await params).slug);
   if (!product) notFound();
+  const store = await getStoreSettings();
   const discounted = product.oldPrice !== null && product.oldPrice > product.price;
   return (
     <main>
@@ -31,7 +34,7 @@ export default async function ProductPage({ params }: Props) {
           <h1>{product.title}</h1>
           <p className="price detail-price">{formatPrice(product.price)} {discounted && <s>{formatPrice(product.oldPrice!)}</s>}</p>
           <p>{product.description}</p>
-          <p className="sizes">Размеры: {product.sizes.join(", ") || "нет в наличии"}</p>
+          <ProductOrder product={product} phone={store?.whatsapp ?? null} />
         </div>
       </article>
     </main>
