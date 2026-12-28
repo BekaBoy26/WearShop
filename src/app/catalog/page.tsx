@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getProducts } from "@/db/products";
 import { CatalogBrowser } from "@/components/catalog-browser";
+import { Text } from "@/components/language";
 
 export const metadata: Metadata = {
   title: "Каталог — WearShop",
@@ -14,8 +15,8 @@ export default async function CatalogPage() {
   return (
     <main>
       <div className="catalog-heading">
-        <h1>Каталог</h1>
-        <p>Одежда, обувь и аксессуары для всей семьи.</p>
+        <h1><Text id="catalog" /></h1>
+        <p><Text id="catalogIntro" /></p>
       </div>
       <CatalogBrowser products={products} />
     </main>

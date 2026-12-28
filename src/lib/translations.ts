@@ -7,6 +7,13 @@ export const translations = {
     browse: "Смотреть каталог", newItems: "Новинки", allCatalog: "Весь каталог", saleItems: "Со скидкой",
     about: "О магазине", aboutText: "WearShop — семейный магазин одежды, обуви и аксессуаров в Бишкеке.",
     map: "Мы на карте", contactsSoon: "Контакты магазина скоро появятся здесь.",
+    catalogIntro: "Одежда, обувь и аксессуары для всей семьи.",
+    search: "Поиск по названию", searchPlaceholder: "Название товара", category: "Категория",
+    allCategories: "Все категории", gender: "Пол", allGroups: "Все группы", label: "Метка",
+    allProducts: "Все товары", newLabel: "Новинка", saleLabel: "Скидка", reset: "Сбросить фильтры",
+    found: "Найдено товаров", noMatch: "По вашим условиям ничего не найдено.", noProducts: "В каталоге пока нет товаров.",
+    clothing: "Одежда", shoes: "Обувь", accessories: "Аксессуары", men: "Мужское", women: "Женское", kids: "Детское",
+    sizes: "Размеры", unavailable: "нет в наличии",
   },
   ky: {
     home: "Башкы бет", catalog: "Каталог", contacts: "Байланыш", navigation: "Негизги багыттоо",
@@ -16,6 +23,13 @@ export const translations = {
     browse: "Каталогду көрүү", newItems: "Жаңылыктар", allCatalog: "Толук каталог", saleItems: "Арзандатуу менен",
     about: "Дүкөн жөнүндө", aboutText: "WearShop — Бишкектеги үй-бүлөлүк кийим, бут кийим жана аксессуарлар дүкөнү.",
     map: "Картадан көрүү", contactsSoon: "Дүкөндүн байланыштары жакында пайда болот.",
+    catalogIntro: "Бүт үй-бүлөгө кийим, бут кийим жана аксессуарлар.",
+    search: "Аталышы боюнча издөө", searchPlaceholder: "Товардын аталышы", category: "Категория",
+    allCategories: "Бардык категориялар", gender: "Жынысы", allGroups: "Бардык топтор", label: "Белги",
+    allProducts: "Бардык товарлар", newLabel: "Жаңы", saleLabel: "Арзандатуу", reset: "Чыпкаларды тазалоо",
+    found: "Табылган товарлар", noMatch: "Шарттар боюнча эч нерсе табылган жок.", noProducts: "Каталогдо азырынча товар жок.",
+    clothing: "Кийим", shoes: "Бут кийим", accessories: "Аксессуарлар", men: "Эркектерге", women: "Аялдарга", kids: "Балдарга",
+    sizes: "Өлчөмдөр", unavailable: "сатууда жок",
   },
 };
 export type Language = keyof typeof translations;

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct } from "@/db/products";
-import { formatPrice } from "@/components/product-card";
+import { formatPrice } from "@/lib/price";
 import { ProductOrder } from "@/components/product-order";
 import { getStoreSettings } from "@/db/settings";
 
