@@ -14,6 +14,9 @@ export const translations = {
     found: "Найдено товаров", noMatch: "По вашим условиям ничего не найдено.", noProducts: "В каталоге пока нет товаров.",
     clothing: "Одежда", shoes: "Обувь", accessories: "Аксессуары", men: "Мужское", women: "Женское", kids: "Детское",
     sizes: "Размеры", unavailable: "нет в наличии",
+    back: "Вернуться в каталог", photo: "фото", chooseSize: "Выберите размер",
+    noSizes: "Нет размеров в наличии.", order: "Заказать в WhatsApp",
+    noPhone: "Контакт WhatsApp магазина пока не указан.",
   },
   ky: {
     home: "Башкы бет", catalog: "Каталог", contacts: "Байланыш", navigation: "Негизги багыттоо",
@@ -30,6 +33,9 @@ export const translations = {
     found: "Табылган товарлар", noMatch: "Шарттар боюнча эч нерсе табылган жок.", noProducts: "Каталогдо азырынча товар жок.",
     clothing: "Кийим", shoes: "Бут кийим", accessories: "Аксессуарлар", men: "Эркектерге", women: "Аялдарга", kids: "Балдарга",
     sizes: "Өлчөмдөр", unavailable: "сатууда жок",
+    back: "Каталогго кайтуу", photo: "сүрөт", chooseSize: "Өлчөмдү тандаңыз",
+    noSizes: "Сатууда өлчөмдөр жок.", order: "WhatsApp аркылуу буйрутма берүү",
+    noPhone: "Дүкөндүн WhatsApp байланышы азырынча көрсөтүлгөн эмес.",
   },
 };
 export type Language = keyof typeof translations;

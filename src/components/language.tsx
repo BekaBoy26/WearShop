@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { translations, type Language, type TranslationKey } from "@/lib/translations";
 
 const key = "wearshop-language";
@@ -24,6 +24,7 @@ export function Text({ id }: { id: TranslationKey }) {
 }
 export function LanguageSwitcher() {
   const { language, t } = useLanguage();
+  useEffect(() => { document.documentElement.lang = language; }, [language]);
   function change(value: Language) {
     localStorage.setItem(key, value);
     document.documentElement.lang = value;

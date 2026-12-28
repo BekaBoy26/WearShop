@@ -6,6 +6,7 @@ import { getProduct } from "@/db/products";
 import { formatPrice } from "@/lib/price";
 import { ProductOrder } from "@/components/product-order";
 import { getStoreSettings } from "@/db/settings";
+import { Text } from "@/components/language";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,11 +24,11 @@ export default async function ProductPage({ params }: Props) {
   const discounted = product.oldPrice !== null && product.oldPrice > product.price;
   return (
     <main>
-      <Link className="back-link" href="/catalog">← Вернуться в каталог</Link>
+      <Link className="back-link" href="/catalog">← <Text id="back" /></Link>
       <article className="product-detail">
         <div className="detail-gallery">
           {product.images.map((src, index) => <div className="detail-image" key={`${src}-${index}`}>
-            <Image src={src} alt={`${product.title}, фото ${index + 1}`} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized />
+            <Image src={src} alt={product.title} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized />
           </div>)}
         </div>
         <div className="detail-info">
