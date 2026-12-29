@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { Product } from "@/db/products";
-import { filterCatalog } from "@/lib/catalog-filter";
+import { filterCatalog, sortCatalog, type CatalogSort } from "@/lib/catalog-filter";
 import { ProductCard } from "./product-card";
 import { useLanguage } from "./language";
 
@@ -12,12 +12,14 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
   const [gender, setGender] = useState("");
   const [search, setSearch] = useState("");
   const [label, setLabel] = useState("");
-  const filtered = filterCatalog(products, { category, gender, search, label });
+  const [sort, setSort] = useState<CatalogSort>("default");
+  const filtered = sortCatalog(filterCatalog(products, { category, gender, search, label }), sort);
   function reset() {
     setCategory("");
     setGender("");
     setSearch("");
     setLabel("");
+    setSort("default");
   }
   return <>
     <div className="catalog-filters">
@@ -41,6 +43,11 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
           <option value="">{t.allProducts}</option>
           <option value="new">{t.newLabel}</option>
           <option value="sale">{t.saleLabel}</option>
+        </select>
+      </label>
+      <label>{t.sort}
+        <select value={sort} onChange={(event) => setSort(event.target.value as CatalogSort)}>
+          {(["default", "priceAsc", "priceDesc", "name"] as const).map((value) => <option key={value} value={value}>{t[value]}</option>)}
         </select>
       </label>
       <button className="secondary-button" type="button" onClick={reset}>{t.reset}</button>

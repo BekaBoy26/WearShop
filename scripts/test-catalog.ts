@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
 import { getProducts } from "../src/db/products";
-import { filterCatalog } from "../src/lib/catalog-filter";
+import { filterCatalog, sortCatalog } from "../src/lib/catalog-filter";
 import { whatsappOrderUrl } from "../src/lib/whatsapp-order";
 
 delete process.env.DATABASE_URL;
 const products = await getProducts();
+const ascending = sortCatalog(products, "priceAsc");
+const descending = sortCatalog(products, "priceDesc");
+assert.deepEqual(ascending.map((product) => product.price), [...products].map((product) => product.price).sort((a, b) => a - b));
+assert.deepEqual(descending.map((product) => product.price), [...products].map((product) => product.price).sort((a, b) => b - a));
+assert.deepEqual(sortCatalog(products, "default"), products);
+assert.deepEqual(sortCatalog(products, "name").map((product) => product.title), products.map((product) => product.title).sort((a, b) => a.localeCompare(b, "ru")));
 assert.equal(filterCatalog(products, { category: "", gender: "" }).length, 6);
 assert.equal(filterCatalog(products, { category: "shoes", gender: "" }).length, 2);
 assert.equal(filterCatalog(products, { category: "shoes", gender: "kids" })[0]?.slug, "kids-sneakers");

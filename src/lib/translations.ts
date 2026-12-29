@@ -1,5 +1,6 @@
 export const translations = {
   ru: {
+    sort: "Сортировка", default: "По умолчанию", priceAsc: "Сначала дешевле", priceDesc: "Сначала дороже", name: "По названию",
     home: "Главная", catalog: "Каталог", contacts: "Контакты", navigation: "Основная навигация",
     homeLabel: "WearShop, главная", language: "Язык", footer: "Семейный магазин одежды и обуви · Бишкек",
     city: "Бишкек", hero: "Одежда для всей семьи",
@@ -19,6 +20,7 @@ export const translations = {
     noPhone: "Контакт WhatsApp магазина пока не указан.",
   },
   ky: {
+    sort: "Иреттөө", default: "Баштапкы тартип", priceAsc: "Арзандан кымбатка", priceDesc: "Кымбаттан арзанга", name: "Аталышы боюнча",
     home: "Башкы бет", catalog: "Каталог", contacts: "Байланыш", navigation: "Негизги багыттоо",
     homeLabel: "WearShop, башкы бет", language: "Тил", footer: "Үй-бүлөлүк кийим жана бут кийим дүкөнү · Бишкек",
     city: "Бишкек", hero: "Бүт үй-бүлөгө кийим",
