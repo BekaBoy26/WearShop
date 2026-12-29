@@ -14,7 +14,25 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProduct((await params).slug);
-  return product ? { title: `${product.title} — WearShop`, description: product.description } : { title: "Товар не найден — WearShop" };
+  if (!product) return { title: "Товар не найден" };
+  const images = product.images.filter((image) => /^https?:\/\//i.test(image));
+  const description = product.description;
+  return {
+    title: product.title,
+    description,
+    openGraph: {
+      title: `${product.title} — WearShop`,
+      description,
+      type: "website",
+      ...(images.length ? { images: [{ url: images[0], alt: product.title }] } : {}),
+    },
+    twitter: {
+      card: images.length ? "summary_large_image" : "summary",
+      title: `${product.title} — WearShop`,
+      description,
+      ...(images.length ? { images: [images[0]] } : {}),
+    },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {

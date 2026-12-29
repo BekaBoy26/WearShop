@@ -4,7 +4,7 @@ import { CatalogBrowser } from "@/components/catalog-browser";
 import { Text } from "@/components/language";
 
 export const metadata: Metadata = {
-  title: "Каталог — WearShop",
+  title: "Каталог",
   description: "Одежда, обувь и аксессуары для всей семьи в Бишкеке.",
 };
 

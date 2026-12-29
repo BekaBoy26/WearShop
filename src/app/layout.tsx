@@ -3,7 +3,7 @@ import "./globals.css";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
 
 export const metadata: Metadata = {
-  title: "WearShop — семейный магазин",
+  title: { default: "WearShop — семейный магазин", template: "%s — WearShop" },
   description: "Одежда, обувь и аксессуары для всей семьи в Бишкеке.",
 };
 
