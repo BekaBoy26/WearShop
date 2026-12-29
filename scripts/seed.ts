@@ -1,4 +1,4 @@
-import "dotenv/config";
+import "./load-env";
 import { getDb } from "../src/db";
 import { seed } from "../src/db/seed";
 

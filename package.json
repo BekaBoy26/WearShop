@@ -14,9 +14,12 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:test-seed": "tsx scripts/test-seed.ts",
     "db:test-products": "tsx scripts/test-products.ts",
-    "catalog:test": "tsx scripts/test-catalog.ts"
+    "catalog:test": "tsx scripts/test-catalog.ts",
+    "neon:test": "tsx scripts/test-neon.ts"
   },
   "dependencies": {
+    "@neon/config": "^1.20.0",
+    "@neon/env": "^2.2.1",
     "@neondatabase/serverless": "^1.2.2",
     "drizzle-orm": "^0.45.4",
     "next": "^16.5.3",
