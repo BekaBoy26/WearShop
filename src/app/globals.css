@@ -33,6 +33,12 @@ main { padding-block: 2rem 4rem; min-height: 55vh; }
 .editor-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; }
 .editor-form .editor-check { display: flex; align-items: center; gap: .6rem; }
 .editor-form .primary-link { justify-self: start; }
+.photo-editor { border: 1px solid var(--line); border-radius: 1rem; padding: 1rem; min-width: 0; }
+.photo-editor legend { font-weight: 700; }
+.photo-editor label { display: grid; gap: .5rem; }
+.photo-editor ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+.photo-preview { display: grid; gap: .4rem; justify-items: start; }
+.photo-preview img { width: 7rem; aspect-ratio: 1; object-fit: cover; border-radius: .7rem; }
 @media (max-width: 480px) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: 0; padding-block: .8rem .3rem; }
   .site-header nav { gap: .75rem; font-size: .9rem; }
