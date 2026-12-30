@@ -39,6 +39,10 @@ main { padding-block: 2rem 4rem; min-height: 55vh; }
 .photo-editor ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
 .photo-preview { display: grid; gap: .4rem; justify-items: start; }
 .photo-preview img { width: 7rem; aspect-ratio: 1; object-fit: cover; border-radius: .7rem; }
+.store-preview { display: grid; gap: 2rem; }
+.store-preview section { display: grid; gap: 1rem; }
+.draft-list { display: grid; gap: .75rem; list-style: none; padding: 0; }
+.draft-list li { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 @media (max-width: 480px) {
   .header-inner { align-items: flex-start; flex-direction: column; gap: 0; padding-block: .8rem .3rem; }
   .site-header nav { gap: .75rem; font-size: .9rem; }
