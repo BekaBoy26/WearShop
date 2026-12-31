@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 export default function StudioPreviewPage() {
-  return <main>
+  return <main id="main-content">
     <h1>Просмотр черновиков</h1>
     <StoreEditorPreview />
   </main>;

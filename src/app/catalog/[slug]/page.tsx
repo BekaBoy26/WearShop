@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: Props) {
   const store = await getStoreSettings();
   const discounted = product.oldPrice !== null && product.oldPrice > product.price;
   return (
-    <main>
+    <main id="main-content">
       <Link className="back-link" href="/catalog">← <Text id="back" /></Link>
       <article className="product-detail">
         <ProductGallery key={product.id} images={product.images} title={product.title} />

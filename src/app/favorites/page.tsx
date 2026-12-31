@@ -8,6 +8,6 @@ export const dynamic = "force-dynamic";
 
 export default async function FavoritesPage() {
   const products = await getProducts();
-  return <main><div className="catalog-heading"><h1><Text id="favorites" /></h1></div>
+  return <main id="main-content"><div className="catalog-heading"><h1><Text id="favorites" /></h1></div>
     <FavoritesList products={products} /></main>;
 }

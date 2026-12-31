@@ -13,7 +13,7 @@ export default async function Home() {
   const discounts = products.filter((product) => product.oldPrice !== null && product.oldPrice > product.price).slice(0, 4);
   const featured = newProducts.find((product) => product.images.length) ?? products.find((product) => product.images.length);
   return (
-    <main>
+    <main id="main-content">
       <section className="hero">
         <div className="hero-copy">
           <p className="location"><Text id="city" /></p>
