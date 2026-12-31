@@ -18,6 +18,9 @@ assert.equal(filterCatalog(products, { category: "accessories", gender: "men" })
 assert.equal(filterCatalog(products, { category: "shoes", gender: "kids", search: "  КРОССОВКИ ", label: "sale" }).length, 1);
 assert.equal(filterCatalog(products, { category: "shoes", gender: "kids", label: "new" }).length, 0);
 assert.equal(filterCatalog(products, { category: "", gender: "", label: "new" }).length, 3);
+const sampleSize = products.find((product) => product.sizes.length)!.sizes[0];
+assert.deepEqual(filterCatalog(products, { category: "", gender: "", size: sampleSize }), products.filter((product) => product.sizes.includes(sampleSize)));
+assert.equal(filterCatalog(products, { category: "", gender: "", size: "несуществующий" }).length, 0);
 assert.equal(whatsappOrderUrl("", "Товар", "M", 100, "https://example.com"), null);
 assert.equal(whatsappOrderUrl("996555123456", "Товар", "", 100, "https://example.com"), null);
 const orderUrl = new URL(whatsappOrderUrl("+996 555 123456", "Товар", "M", 100, "https://example.com/catalog/item")!);
