@@ -7,6 +7,7 @@ import { ProductOrder } from "@/components/product-order";
 import { ProductGallery } from "@/components/product-gallery";
 import { getStoreSettings } from "@/db/settings";
 import { Text } from "@/components/language";
+import { FavoriteButton } from "@/components/favorites";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,7 +47,7 @@ export default async function ProductPage({ params }: Props) {
       <article className="product-detail">
         <ProductGallery key={product.id} images={product.images} title={product.title} />
         <div className="detail-info">
-          <h1>{product.title}</h1>
+          <div className="detail-title"><h1>{product.title}</h1><FavoriteButton slug={product.slug} /></div>
           <p className="price detail-price">{formatPrice(product.price)} {discounted && <s>{formatPrice(product.oldPrice!)}</s>}</p>
           <p>{product.description}</p>
           <ProductOrder product={product} phone={store?.whatsapp ?? null} />

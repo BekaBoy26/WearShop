@@ -12,6 +12,7 @@ export function SiteHeader() {
         <nav aria-label={t.navigation}>
           <Link href="/">{t.home}</Link>
           <Link href="/catalog">{t.catalog}</Link>
+          <Link href="/favorites">{t.favorites}</Link>
           <Link href="/#contacts">{t.contacts}</Link>
         </nav>
         <LanguageSwitcher />

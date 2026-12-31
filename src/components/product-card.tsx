@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Product } from "@/db/products";
 import { useLanguage } from "./language";
 import { formatPrice } from "@/lib/price";
+import { FavoriteButton } from "./favorites";
 
 export function ProductCard({ product }: { product: Product }) {
   const { t } = useLanguage();
@@ -28,6 +29,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="product-card">
       <Link className="card-link" href={"/catalog/" + encodeURIComponent(product.slug)}>{content}</Link>
+      <FavoriteButton slug={product.slug} />
     </article>
   );
 }

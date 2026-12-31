@@ -89,7 +89,12 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.04em; margin: 0; }
   .catalog-filters label:first-child { grid-column: 1 / -1; }
   .catalog-filters select, .catalog-filters input { min-width: 0; width: 100%; }
 }
-.product-card { scroll-margin-top: 1rem; }
+.product-card { position: relative; scroll-margin-top: 1rem; }
+.favorite-button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer; font-size: 1.5rem; line-height: 1; }
+.product-card > .favorite-button { position: absolute; top: .5rem; right: .5rem; }
+.favorite-button[aria-pressed="true"] { background: var(--accent); color: white; }
+.detail-title { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+.detail-title .favorite-button { flex-shrink: 0; }
 .back-link { display: inline-block; color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; }
 .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
 .detail-gallery { display: grid; gap: .75rem; }

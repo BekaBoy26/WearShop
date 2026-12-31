@@ -1,5 +1,6 @@
 export const translations = {
   ru: {
+    favorites: "Избранное", addFavorite: "Добавить в избранное", removeFavorite: "Удалить из избранного", noFavorites: "В избранном пока нет товаров.",
     sort: "Сортировка", default: "По умолчанию", priceAsc: "Сначала дешевле", priceDesc: "Сначала дороже", name: "По названию",
     home: "Главная", catalog: "Каталог", contacts: "Контакты", navigation: "Основная навигация",
     homeLabel: "WearShop, главная", language: "Язык", footer: "Семейный магазин одежды и обуви · Бишкек",
@@ -20,6 +21,7 @@ export const translations = {
     noPhone: "Контакт WhatsApp магазина пока не указан.",
   },
   ky: {
+    favorites: "Тандалмалар", addFavorite: "Тандалмаларга кошуу", removeFavorite: "Тандалмалардан өчүрүү", noFavorites: "Тандалмаларда азырынча товар жок.",
     sort: "Иреттөө", default: "Баштапкы тартип", priceAsc: "Арзандан кымбатка", priceDesc: "Кымбаттан арзанга", name: "Аталышы боюнча",
     home: "Башкы бет", catalog: "Каталог", contacts: "Байланыш", navigation: "Негизги багыттоо",
     homeLabel: "WearShop, башкы бет", language: "Тил", footer: "Үй-бүлөлүк кийим жана бут кийим дүкөнү · Бишкек",
