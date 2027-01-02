@@ -6,7 +6,7 @@ import { hashPassword } from "../lib/password";
 
 type AdminDb = NeonHttpDatabase<typeof schema> | PgliteDatabase<typeof schema>;
 
-export const minPasswordLength = 12;
+export const minPasswordLength = 8;
 
 export function normalizeEmail(email: string) {
   return email.trim().toLowerCase();

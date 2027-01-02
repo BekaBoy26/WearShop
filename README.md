@@ -31,7 +31,7 @@ npm run dev
 | `DATABASE_URL` | Строка подключения к Neon. |
 | `DATABASE_URL_UNPOOLED` | Необязательная прямая строка подключения. Если задана, миграции идут через неё. |
 | `SESSION_SECRET` | Секрет подписи cookie входа, не короче 32 символов. |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Только для `npm run admin:create`: email и пароль владельца (от 12 символов). Без `ADMIN_PASSWORD` команда спросит пароль в терминале. |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Только для `npm run admin:create`: email и пароль владельца (от 8 символов). Без `ADMIN_PASSWORD` команда спросит пароль в терминале. |
 | `BLOB_READ_WRITE_TOKEN` | Токен хранилища Vercel Blob. |
 | `BLOB_STORE_ID` | Задаётся Vercel вместо токена, когда хранилище подключено через OIDC. |
 | `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_URL` | Задаются Vercel сами. Из них берётся адрес сайта для метаданных и `sitemap.xml`. |

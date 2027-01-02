@@ -23,7 +23,7 @@ const email = process.env.ADMIN_EMAIL ?? "";
 try {
   let password = process.env.ADMIN_PASSWORD ?? "";
   if (!password && process.stdin.isTTY) {
-    password = await askHidden("Придумайте пароль (от 12 символов): ");
+    password = await askHidden("Придумайте пароль (от 8 символов): ");
     if (password !== (await askHidden("Повторите пароль: "))) throw new Error("Пароли не совпали");
   }
   checkAdminCredentials(email, password);

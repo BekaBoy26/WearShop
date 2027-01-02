@@ -260,7 +260,7 @@ export const authScenarios: Scenario[] = [
         assert.ok(!output.includes(password) && !output.includes("scrypt$"), "Пароль или хэш в выводе");
         return output;
       };
-      assert.match(await failure("short-pass1"), /не короче 12/);
+      assert.match(await failure("short-1"), /не короче 8/);
       context.stand.setOffline(true);
       try {
         assert.match(await failure("offline-test-password"), /Не удалось записать админа/);

@@ -46,7 +46,7 @@ try {
   const db = drizzle(client, { schema });
   await migrate(db, { migrationsFolder: "./drizzle" });
   await assert.rejects(upsertAdmin(db, "not-an-email", password), /email/);
-  await assert.rejects(upsertAdmin(db, "owner@example.test", "short-pass1"), /12/);
+  await assert.rejects(upsertAdmin(db, "owner@example.test", "short-1"), /8/);
   assert.equal((await db.select().from(schema.admins)).length, 0);
 
   await upsertAdmin(db, "  Owner@Example.Test ", password);
