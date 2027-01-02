@@ -1,18 +1,19 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, type SQL } from "drizzle-orm";
 import type { NeonHttpDatabase } from "drizzle-orm/neon-http";
 import type { PgliteDatabase } from "drizzle-orm/pglite";
 import * as schema from "./schema";
 import { getDb } from "./index";
 import { demoProducts } from "./seed";
 
-type ProductDb = NeonHttpDatabase<typeof schema> | PgliteDatabase<typeof schema>;
+export type ProductDb = NeonHttpDatabase<typeof schema> | PgliteDatabase<typeof schema>;
 export type Product = typeof schema.products.$inferSelect & { images: string[] };
 
-export async function readProducts(db: ProductDb, slug?: string): Promise<Product[]> {
+// Общая выборка товаров с фото. Что показывать, решает вызывающий через условие.
+export async function selectProducts(db: ProductDb, where?: SQL): Promise<Product[]> {
   const rows = await db.select({ product: schema.products, image: schema.productImages.url })
     .from(schema.products)
     .leftJoin(schema.productImages, eq(schema.products.id, schema.productImages.productId))
-    .where(and(eq(schema.products.isHidden, false), slug ? eq(schema.products.slug, slug) : undefined))
+    .where(where)
     .orderBy(desc(schema.products.createdAt), asc(schema.products.id), asc(schema.productImages.position), asc(schema.productImages.id));
   const products = new Map<number, Product>();
   for (const { product, image } of rows) {
@@ -20,6 +21,11 @@ export async function readProducts(db: ProductDb, slug?: string): Promise<Produc
     if (image) products.get(product.id)!.images.push(image);
   }
   return [...products.values()];
+}
+
+// Витрина: скрытые товары сюда не попадают.
+export async function readProducts(db: ProductDb, slug?: string): Promise<Product[]> {
+  return selectProducts(db, and(eq(schema.products.isHidden, false), slug ? eq(schema.products.slug, slug) : undefined));
 }
 
 export async function getProducts(): Promise<Product[]> {

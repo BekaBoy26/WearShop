@@ -5,7 +5,9 @@ import { findAdminByEmail, upsertAdmin } from "../../src/db/admins";
 import { createSessionToken, sessionCookie, sessionSeconds } from "../../src/lib/session-token";
 import { expectNoOverflow, expectPath, signIn, submitLogin, type Context, type Scenario } from "./context";
 
-const closed = ["/admin", "/admin/settings"];
+// Путь и то, что есть в RSC только у страницы админки: товар из списка или ключ текста.
+const markers = { "/admin": "Льняная рубашка", "/admin/products/new": "newProduct", "/admin/settings": "adminSettingsSoon" };
+const closed = Object.keys(markers);
 const invalidText = "Неверный email или пароль.";
 const noDatabaseText = "База данных недоступна. Проверьте настройки сервера.";
 const noSecretText = "Вход не настроен на сервере. Проверьте настройки сервера.";
@@ -39,11 +41,10 @@ export const authScenarios: Scenario[] = [
     async run(context) {
       const { app, page } = context;
       const token = await validToken(context);
-      for (const path of closed) {
+      for (const [path, marker] of Object.entries(markers)) {
         const response = await fetch(app.url + path, { redirect: "manual" });
         assert.equal(response.status, 307);
         assert.equal(response.headers.get("location"), "/login");
-        const marker = path === "/admin" ? "adminProductsSoon" : "adminSettingsSoon";
         const anonymous = await fetch(app.url + path, { headers: { RSC: "1" }, redirect: "manual" });
         assert.ok(!(await anonymous.text()).includes(marker), `RSC без входа отдаёт ${path}`);
         const owner = await fetch(app.url + path, { headers: { RSC: "1", cookie: `${sessionCookie}=${token}` } });

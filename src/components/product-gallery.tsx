@@ -7,7 +7,8 @@ import { useLanguage } from "./language";
 export function ProductGallery({ images, title }: { images: string[]; title: string }) {
   const [selected, setSelected] = useState(0);
   const { t } = useLanguage();
-  if (!images.length) return null;
+  // Пустая рамка держит сетку страницы, пока у товара нет фото.
+  if (!images.length) return <div className="detail-image" />;
   return <div className="detail-gallery">
     <div className="detail-image">
       <Image src={images[selected]} alt={title} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized />

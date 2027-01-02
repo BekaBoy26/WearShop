@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { emptyProductDraft, ProductEditor, type ProductDraft } from "./product-editor";
+import { emptyProductDraft, readProductForm, validateProduct, type ProductDraft, type ProductError } from "@/lib/product-input";
+import { ProductEditor } from "./product-editor";
 import { ProductPhotos } from "./product-photos";
 import { emptyStoreSettings, StoreSettingsEditor, type StoreSettingsDraft } from "./store-settings-editor";
 
@@ -14,15 +15,24 @@ export function StoreEditorPreview() {
   const [settings, setSettings] = useState<StoreSettingsDraft>(emptyStoreSettings);
   const [revision, setRevision] = useState(0);
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<ProductError[]>([]);
   const nextId = useRef(1);
   const current = items.find((item) => item.id === editing);
 
   function resetEditor() {
     setEditing(null);
+    setErrors([]);
     setPhotos([]);
     setRevision((value) => value + 1);
   }
-  function saveProduct(product: ProductDraft) {
+  function saveProduct(data: FormData) {
+    const product = readProductForm(data);
+    const result = validateProduct(product);
+    if ("errors" in result) {
+      setErrors(result.errors);
+      return;
+    }
+    product.sizes = result.values.sizes;
     if (editing === null) {
       const id = nextId.current++;
       setItems((list) => [...list, { id, product, photos }]);
@@ -34,6 +44,7 @@ export function StoreEditorPreview() {
   }
   function edit(item: DraftItem) {
     setEditing(item.id);
+    setErrors([]);
     setPhotos(item.photos);
     setRevision((value) => value + 1);
     setMessage("");
@@ -59,7 +70,7 @@ export function StoreEditorPreview() {
     <section>
       <h2>{current ? "Изменить товар" : "Новый товар"}</h2>
       <ProductPhotos files={photos} onChange={setPhotos} />
-      <ProductEditor key={revision} initial={current?.product ?? emptyProductDraft} onSave={saveProduct} />
+      <ProductEditor key={revision} initial={current?.product ?? emptyProductDraft} action={saveProduct} errors={errors} />
       {current && <button className="secondary-button" type="button" onClick={resetEditor}>Отмена</button>}
     </section>
     <section>

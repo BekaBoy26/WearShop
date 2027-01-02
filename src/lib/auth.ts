@@ -24,7 +24,7 @@ export function authProblem(): AuthProblem | null {
 
 // В сообщении drizzle есть параметры запроса, поэтому в лог идёт только причина.
 export function logDatabaseError(error: unknown) {
-  console.error("Ошибка базы при проверке входа:", error instanceof Error ? (error.cause ?? error.name) : error);
+  console.error("Ошибка базы данных:", error instanceof Error ? (error.cause ?? error.name) : error);
 }
 
 export async function getAdmin() {

@@ -3,15 +3,13 @@
 import { useState } from "react";
 import type { Product } from "@/db/products";
 import { whatsappOrderUrl } from "@/lib/whatsapp-order";
+import { standardSizes } from "@/lib/sizes";
 import { useLanguage } from "./language";
 
 export function ProductOrder({ product, phone }: { product: Product; phone: string | null }) {
   const { language, t } = useLanguage();
   const [size, setSize] = useState("");
-  const standardSizes = product.category === "clothing"
-    ? product.gender === "kids" ? ["98", "104", "110", "116", "122", "128", "134", "140"] : ["XS", "S", "M", "L", "XL", "XXL"]
-    : product.category === "shoes" ? Array.from({ length: 20 }, (_, index) => String(index + (product.gender === "kids" ? 24 : 35))) : [];
-  const sizes = [...new Set([...standardSizes, ...product.sizes])];
+  const sizes = [...new Set([...standardSizes(product.category, product.gender), ...product.sizes])];
   const hasPhone = Boolean(phone?.replace(/\D/g, ""));
   function order() {
     if (!phone || !product.sizes.includes(size)) return;

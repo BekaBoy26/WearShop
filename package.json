@@ -18,6 +18,7 @@
     "neon:test": "tsx scripts/test-neon.ts",
     "admin:create": "tsx scripts/create-admin.ts",
     "auth:test": "tsx scripts/test-auth.ts",
+    "admin:test": "tsx scripts/test-admin-products.ts",
     "e2e": "tsx scripts/e2e.ts"
   },
   "dependencies": {

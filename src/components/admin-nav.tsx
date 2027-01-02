@@ -11,7 +11,7 @@ export function AdminNav() {
   return (
     <div className="admin-bar">
       <nav aria-label={t.adminNavigation}>
-        <Link href="/admin" aria-current={pathname === "/admin" ? "page" : undefined}>{t.adminProducts}</Link>
+        <Link href="/admin" aria-current={pathname === "/admin" ? "page" : pathname.startsWith("/admin/products/") ? "location" : undefined}>{t.adminProducts}</Link>
         <Link href="/admin/settings" aria-current={pathname === "/admin/settings" ? "page" : undefined}>{t.adminSettings}</Link>
       </nav>
       <form action={logout}><button className="secondary-button" type="submit">{t.signOut}</button></form>
