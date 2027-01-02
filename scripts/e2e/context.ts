@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import type { BrowserContext, Page } from "playwright-core";
+import type { LocalBlob } from "../local-blob";
 import type { LocalDb } from "../local-db";
 import type { App } from "./app";
 
 export type Context = {
   app: App;
   stand: LocalDb;
+  blob: LocalBlob;
   secret: string;
   // Новый контекст браузера на каждый сценарий: свои cookie и localStorage.
   browser: BrowserContext;

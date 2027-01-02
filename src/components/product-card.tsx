@@ -13,7 +13,7 @@ export function ProductCard({ product }: { product: Product }) {
   const content = (
     <>
       <div className="product-image">
-        {product.images[0] && <Image src={product.images[0]} alt={product.title} fill sizes="(max-width: 600px) 45vw, 25vw" unoptimized />}
+        {product.images[0] && <Image src={product.images[0]} alt={product.title} fill sizes="(max-width: 600px) 45vw, 25vw" />}
         <div className="product-labels">
           {product.isNew && <span>{t.newLabel}</span>}
           {discounted && <span>{t.saleLabel}</span>}

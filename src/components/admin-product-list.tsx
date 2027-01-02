@@ -21,7 +21,7 @@ function AdminProduct({ product }: { product: Product }) {
   return <li>
     <article className="admin-product" aria-labelledby={titleId}>
       <div className="admin-product-image">
-        {product.images[0] && <Image src={product.images[0]} alt="" fill sizes="96px" unoptimized />}
+        {product.images[0] && <Image src={product.images[0]} alt="" fill sizes="96px" />}
       </div>
       <div className="admin-product-info">
         <h2 id={titleId}>{product.title}</h2>

@@ -1,11 +1,11 @@
 // Чтение и запись товаров для админки. Права проверяет вызывающий код.
 // neon-http не даёт интерактивных транзакций, поэтому здесь только одиночные запросы.
-import { eq, like, or } from "drizzle-orm";
+import { asc, eq, like, or, sql } from "drizzle-orm";
 import * as schema from "./schema";
 import { selectProducts, type ProductDb } from "./products";
 import { slugify, type ProductValues } from "../lib/product-input";
 
-const { products } = schema;
+const { products, productImages } = schema;
 
 // Все товары, включая скрытые.
 export async function readAllProducts(db: ProductDb) {
@@ -48,4 +48,27 @@ export async function setProductHidden(db: ProductDb, id: number, isHidden: bool
 // Записи о фото удаляются каскадом.
 export async function deleteProduct(db: ProductDb, id: number) {
   return (await db.delete(products).where(eq(products.id, id)).returning()).length > 0;
+}
+
+// Порядок тот же, что на витрине: первое фото — обложка.
+export async function readProductImages(db: ProductDb, productId: number) {
+  return db.select({ id: productImages.id, url: productImages.url }).from(productImages)
+    .where(eq(productImages.productId, productId)).orderBy(asc(productImages.position), asc(productImages.id));
+}
+
+// Новое фото встаёт в конец.
+export async function addProductImage(db: ProductDb, productId: number, url: string) {
+  const position = sql`(select coalesce(max(position), -1) + 1 from product_images where product_id = ${productId})`;
+  await db.insert(productImages).values({ productId, url, position });
+}
+
+// Возвращает адрес удалённого фото или null, если записи уже нет.
+export async function deleteProductImage(db: ProductDb, id: number) {
+  return (await db.delete(productImages).where(eq(productImages.id, id)).returning())[0]?.url ?? null;
+}
+
+// Один запрос: выбранное фото встаёт перед всеми, порядок остальных не меняется.
+export async function setCoverImage(db: ProductDb, id: number) {
+  const position = sql`(select min(other.position) - 1 from product_images as other where other.product_id = ${productImages.productId})`;
+  return (await db.update(productImages).set({ position }).where(eq(productImages.id, id)).returning()).length > 0;
 }

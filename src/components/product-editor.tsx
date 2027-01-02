@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useState, type FormEvent } from "react";
+import { startTransition, useState, type FormEvent, type ReactNode } from "react";
 import { categories, emptyProductDraft, genders, productLimits, type ProductDraft, type ProductError } from "@/lib/product-input";
 import { standardSizes } from "@/lib/sizes";
 import type { TranslationKey } from "@/lib/translations";
@@ -11,13 +11,16 @@ const errorKeys: Record<ProductError, TranslationKey> = {
   category: "errorCategory", gender: "errorGender", sizes: "errorSizes",
 };
 
-export function ProductEditor({ initial = emptyProductDraft, action, errors = [], failure, pending = false, submitLabel = "save" }: {
+export function ProductEditor({ initial = emptyProductDraft, action, errors = [], failure, pending = false, submitLabel = "save", disabled = false, children }: {
   initial?: ProductDraft;
   action: (data: FormData) => void;
   errors?: ProductError[];
   failure?: TranslationKey | null;
   pending?: boolean;
   submitLabel?: TranslationKey;
+  disabled?: boolean;
+  // Дополнительные поля перед кнопкой отправки.
+  children?: ReactNode;
 }) {
   const { t } = useLanguage();
   const [draft, setDraft] = useState(initial);
@@ -67,10 +70,11 @@ export function ProductEditor({ initial = emptyProductDraft, action, errors = []
     </fieldset>
     <label className="editor-check"><input name="isNew" type="checkbox" checked={draft.isNew} onChange={(e) => update("isNew", e.target.checked)} />{t.newLabel}</label>
     <label className="editor-check"><input name="isHidden" type="checkbox" checked={draft.isHidden} onChange={(e) => update("isHidden", e.target.checked)} />{t.hideProduct}</label>
+    {children}
     {(errors.length > 0 || failure) && <div className="form-error" role="alert">
       {errors.map((error) => <p key={error}>{t[errorKeys[error]]}</p>)}
       {failure && <p>{t[failure]}</p>}
     </div>}
-    <button className="primary-link order-button" type="submit" disabled={pending}>{pending ? t.saving : t[submitLabel]}</button>
+    <button className="primary-link order-button" type="submit" disabled={pending || disabled}>{pending ? t.saving : t[submitLabel]}</button>
   </form>;
 }

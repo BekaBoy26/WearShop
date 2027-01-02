@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { maxPhotoBytes, maxProductPhotos } from "@/lib/photo";
+import { useLanguage } from "./language";
 
 export async function compressProductPhoto(file: File): Promise<File> {
-  const bitmap = await createImageBitmap(file);
+  // Поворот из EXIF, как на снимках с телефона, переносится в сами пиксели.
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
   try {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
@@ -18,7 +21,7 @@ export async function compressProductPhoto(file: File): Promise<File> {
       for (const quality of [.9, .8, .7, .6, .5]) {
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
         if (!blob) throw new Error("Не удалось обработать фото.");
-        if (blob.size <= 300 * 1024) {
+        if (blob.size <= maxPhotoBytes) {
           return new File([blob], file.name.replace(/\.[^.]*$/, "") + ".jpg", { type: "image/jpeg" });
         }
       }
@@ -32,6 +35,7 @@ export async function compressProductPhoto(file: File): Promise<File> {
 
 function PhotoPreview({ file, onRemove }: { file: File; onRemove: () => void }) {
   const image = useRef<HTMLImageElement>(null);
+  const { t } = useLanguage();
   useEffect(() => {
     const element = image.current;
     if (!element) return;
@@ -43,34 +47,52 @@ function PhotoPreview({ file, onRemove }: { file: File; onRemove: () => void }) 
     {/* Local files use browser object URLs. */}
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img ref={image} alt={file.name} />
-    <span>{Math.ceil(file.size / 1024)} КБ</span>
-    <button type="button" className="secondary-button" onClick={onRemove}>Удалить</button>
+    <span>{Math.ceil(file.size / 1024)} {t.kilobytes}</span>
+    <button type="button" className="secondary-button" onClick={onRemove}>{t.remove}</button>
   </li>;
 }
 
-export function ProductPhotos({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
+// Выбор и сжатие фото до отправки: новый товар и просмотр черновиков.
+export function ProductPhotos({ files, onChange, onBusyChange }: {
+  files: File[];
+  onChange: Dispatch<SetStateAction<File[]>>;
+  onBusyChange?: (busy: boolean) => void;
+}) {
+  const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [unreadable, setUnreadable] = useState<string[]>([]);
+  const [overLimit, setOverLimit] = useState(false);
   async function add(selected: FileList | null) {
-    if (!selected?.length) return;
+    // Копия нужна сразу: поле очищается, пока идёт сжатие.
+    const chosen = Array.from(selected ?? []);
+    if (!chosen.length) return;
+    const room = maxProductPhotos - files.length;
+    setOverLimit(chosen.length > room);
+    setUnreadable([]);
     setBusy(true);
-    setError("");
-    try {
-      const photos = await Promise.all(Array.from(selected, compressProductPhoto));
-      onChange([...files, ...photos]);
-    } catch {
-      setError("Не удалось обработать фото. Проверьте формат и попробуйте снова.");
-    } finally {
-      setBusy(false);
+    onBusyChange?.(true);
+    for (const file of chosen.slice(0, room)) {
+      try {
+        const photo = await compressProductPhoto(file);
+        onChange((current) => [...current, photo]);
+      } catch {
+        setUnreadable((names) => [...names, file.name]);
+      }
     }
+    setBusy(false);
+    onBusyChange?.(false);
   }
   return <fieldset className="photo-editor">
-    <legend>Фотографии</legend>
-    <label>Выбрать фото<input type="file" accept="image/*" multiple disabled={busy}
+    <legend>{t.photos}</legend>
+    <p className="photo-hint">{t.photoHint}</p>
+    <label>{t.choosePhotos}<input type="file" accept="image/*" multiple disabled={busy}
       onChange={(event) => { void add(event.target.files); event.target.value = ""; }} /></label>
-    {busy && <p role="status">Обработка фото…</p>}
-    {error && <p role="alert">{error}</p>}
+    {busy && <p role="status">{t.processingPhotos}</p>}
+    {(unreadable.length > 0 || overLimit) && <div className="form-error" role="alert">
+      {unreadable.map((name, index) => <p key={index}>{name}: {t.errorPhotoUnreadable}</p>)}
+      {overLimit && <p>{t.errorPhotoLimit}</p>}
+    </div>}
     <ul>{files.map((file, index) => <PhotoPreview key={index} file={file}
-      onRemove={() => onChange(files.filter((_, i) => i !== index))} />)}</ul>
+      onRemove={() => onChange((current) => current.filter((_, i) => i !== index))} />)}</ul>
   </fieldset>;
 }

@@ -13,7 +13,7 @@ import { expectNoOverflow, expectPath, signIn, type Context, type Scenario } fro
 const { products } = schema;
 
 // Быстрая подготовка товара напрямую в базе стенда. Названия уникальны для каждого сценария.
-async function addProduct({ stand }: Context, draft: Partial<ProductDraft> & { title: string }) {
+export async function addProduct({ stand }: Context, draft: Partial<ProductDraft> & { title: string }) {
   const result = validateProduct({ ...emptyProductDraft, description: "Описание для проверки.", price: "1500", sizes: ["M"], ...draft });
   assert.ok("values" in result);
   return createProduct(stand.db, result.values);
@@ -27,9 +27,9 @@ async function total({ stand }: Context) {
   return (await stand.db.select({ value: count() }).from(products))[0].value;
 }
 
-const field = (page: Page, name: string) => page.locator(`.editor-form [name="${name}"]`);
+export const field = (page: Page, name: string) => page.locator(`.editor-form [name="${name}"]`);
 const size = (page: Page, name: string) => page.locator(".size-field").getByRole("button", { name, exact: true });
-const item = (page: Page, title: string) => page.locator(".admin-product", { hasText: title });
+export const item = (page: Page, title: string) => page.locator(".admin-product", { hasText: title });
 const card = (page: Page, title: string) => page.locator(".product-card", { hasText: title });
 // Первая форма на странице — товара: в черновиках ниже есть ещё форма контактов.
 const submit = (page: Page) => page.locator('.editor-form button[type="submit"]').first().click();
@@ -52,7 +52,7 @@ async function expectOnStorefront({ app, page }: Context, product: { title: stri
 }
 
 // Запрос серверного действия перехватывается и не доходит до приложения.
-async function capture(page: Page, act: () => Promise<unknown>) {
+export async function capture(page: Page, act: () => Promise<unknown>) {
   let found: (request: Request) => void;
   const captured = new Promise<Request>((resolve) => { found = resolve; });
   await page.route("**/admin**", (route) => {
@@ -68,7 +68,7 @@ async function capture(page: Page, act: () => Promise<unknown>) {
 }
 
 // Повтор действия без cookie и с поддельной не меняет базу, с настоящей — меняет.
-async function expectGuarded(context: Context, request: Request, state: () => Promise<unknown>, changed: unknown) {
+export async function expectGuarded(context: Context, request: Request, state: () => Promise<unknown>, changed: unknown) {
   const { app, stand, secret } = context;
   const before = await state();
   assert.notDeepEqual(before, changed, "Проверка ничего не различает");

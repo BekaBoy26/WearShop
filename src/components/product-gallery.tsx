@@ -11,13 +11,13 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
   if (!images.length) return <div className="detail-image" />;
   return <div className="detail-gallery">
     <div className="detail-image">
-      <Image src={images[selected]} alt={title} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized />
+      <Image src={images[selected]} alt={title} fill sizes="(max-width: 700px) 100vw, 50vw" />
     </div>
     {images.length > 1 && <div className="gallery-thumbnails">
       {images.map((src, index) => <button type="button" key={`${src}-${index}`}
         aria-label={`${t.photo} ${index + 1}`} aria-pressed={selected === index}
         onClick={() => setSelected(index)}>
-        <Image src={src} alt="" fill sizes="80px" unoptimized />
+        <Image src={src} alt="" fill sizes="80px" />
       </button>)}
     </div>}
   </div>;

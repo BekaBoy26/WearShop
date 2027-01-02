@@ -22,7 +22,7 @@ export default async function Home() {
           <Link className="primary-link" href="/catalog"><Text id="browse" /></Link>
         </div>
         {featured && <div className="hero-image">
-          <Image src={featured.images[0]} alt={featured.title} fill sizes="(max-width: 700px) 100vw, 50vw" unoptimized />
+          <Image src={featured.images[0]} alt={featured.title} fill sizes="(max-width: 700px) 100vw, 50vw" />
         </div>}
       </section>
       {newProducts.length > 0 && <section className="home-section">
