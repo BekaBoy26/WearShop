@@ -38,3 +38,9 @@ export async function expectNoOverflow(page: Page) {
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.equal(extra, 0, `Горизонтальная прокрутка на ${page.url()}`);
 }
+
+// Снимки для ручного просмотра: только если задана папка.
+export async function screenshot(page: Page, name: string) {
+  const folder = process.env.E2E_SCREENSHOTS;
+  if (folder) await page.screenshot({ path: `${folder}/${name}.png`, fullPage: true });
+}

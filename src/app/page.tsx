@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getProducts } from "@/db/products";
 import { getStoreSettings } from "@/db/settings";
+import { contactLinks, settingsFields } from "@/lib/settings-input";
 import { ProductCard } from "@/components/product-card";
 import { Text } from "@/components/language";
 
@@ -12,6 +13,9 @@ export default async function Home() {
   const newProducts = products.filter((product) => product.isNew).slice(0, 4);
   const discounts = products.filter((product) => product.oldPrice !== null && product.oldPrice > product.price).slice(0, 4);
   const featured = newProducts.find((product) => product.images.length) ?? products.find((product) => product.images.length);
+  const contacts = contactLinks(store);
+  const contactNames = { whatsapp: "WhatsApp", instagram: "Instagram", telegram: "Telegram", mapUrl: <Text id="map" /> };
+  const shownContacts = settingsFields.filter((field) => contacts[field]);
   return (
     <main id="main-content">
       <section className="hero">
@@ -37,12 +41,11 @@ export default async function Home() {
         <div><h2><Text id="about" /></h2><p><Text id="aboutText" /></p></div>
         <div><h2><Text id="contacts" /></h2>
           <div className="contact-links">
-            {store?.whatsapp && <a href={"https://wa.me/" + store.whatsapp.replace(/\D/g, "")}>WhatsApp</a>}
-            {store?.instagram && <a href={store.instagram}>Instagram</a>}
-            {store?.telegram && <a href={store.telegram}>Telegram</a>}
-            {store?.mapUrl && <a href={store.mapUrl}><Text id="map" /></a>}
+            {shownContacts.map((field) => <a key={field} href={contacts[field]!} target="_blank" rel="noopener noreferrer">
+              {contactNames[field]}
+            </a>)}
           </div>
-          {!store?.whatsapp && !store?.instagram && !store?.telegram && !store?.mapUrl && <p><Text id="contactsSoon" /></p>}
+          {shownContacts.length === 0 && <p><Text id="contactsSoon" /></p>}
         </div>
       </section>
     </main>

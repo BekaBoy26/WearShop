@@ -31,8 +31,7 @@ export const field = (page: Page, name: string) => page.locator(`.editor-form [n
 const size = (page: Page, name: string) => page.locator(".size-field").getByRole("button", { name, exact: true });
 export const item = (page: Page, title: string) => page.locator(".admin-product", { hasText: title });
 const card = (page: Page, title: string) => page.locator(".product-card", { hasText: title });
-// Первая форма на странице — товара: в черновиках ниже есть ещё форма контактов.
-const submit = (page: Page) => page.locator('.editor-form button[type="submit"]').first().click();
+const submit = (page: Page) => page.locator('.editor-form button[type="submit"]').click();
 
 async function fill(page: Page, values: Record<string, string>) {
   for (const [name, value] of Object.entries(values)) await field(page, name).fill(value);
@@ -426,25 +425,6 @@ export const productScenarios: Scenario[] = [
       } finally {
         await seed(stand.db);
       }
-    },
-  },
-  {
-    name: "просмотр черновиков работает с обновлённой формой",
-    async run(context) {
-      const { app, page } = context;
-      const before = await total(context);
-      await page.goto(`${app.url}/studio-preview`);
-      await fill(page, { title: "   ", description: "Черновик", price: "500" });
-      await submit(page);
-      await page.locator('.editor-form [role="alert"]', { hasText: "Заполните название" }).waitFor();
-      await fill(page, { title: "Черновой товар" });
-      await size(page, "S").click();
-      await submit(page);
-      await page.locator(".draft-list", { hasText: "Черновой товар" }).waitFor();
-      assert.equal(await field(page, "title").inputValue(), "");
-      await page.locator(".draft-list").getByRole("button", { name: "Изменить" }).click();
-      assert.equal(await size(page, "S").getAttribute("aria-pressed"), "true");
-      assert.equal(await total(context), before);
     },
   },
 ];

@@ -10,9 +10,10 @@ import { startApp, type App } from "./e2e/app";
 import { authScenarios } from "./e2e/auth";
 import { photoScenarios } from "./e2e/photos";
 import { productScenarios } from "./e2e/products";
+import { settingsScenarios } from "./e2e/settings";
 import type { Scenario } from "./e2e/context";
 
-const scenarios: Scenario[] = [...authScenarios, ...productScenarios, ...photoScenarios];
+const scenarios: Scenario[] = [...authScenarios, ...productScenarios, ...photoScenarios, ...settingsScenarios];
 
 assert.ok(existsSync(".next/BUILD_ID"), "Сначала выполните npm run build");
 

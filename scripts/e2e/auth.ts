@@ -6,7 +6,7 @@ import { createSessionToken, sessionCookie, sessionSeconds } from "../../src/lib
 import { expectNoOverflow, expectPath, signIn, submitLogin, type Context, type Scenario } from "./context";
 
 // Путь и то, что есть в RSC только у страницы админки: товар из списка или ключ текста.
-const markers = { "/admin": "Льняная рубашка", "/admin/products/new": "newProduct", "/admin/settings": "adminSettingsSoon" };
+const markers = { "/admin": "Льняная рубашка", "/admin/products/new": "newProduct", "/admin/settings": "settingsIntro" };
 const closed = Object.keys(markers);
 const invalidText = "Неверный email или пароль.";
 const noDatabaseText = "База данных недоступна. Проверьте настройки сервера.";

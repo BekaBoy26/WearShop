@@ -52,7 +52,7 @@ function PhotoPreview({ file, onRemove }: { file: File; onRemove: () => void }) 
   </li>;
 }
 
-// Выбор и сжатие фото до отправки: новый товар и просмотр черновиков.
+// Выбор и сжатие фото до отправки нового товара.
 export function ProductPhotos({ files, onChange, onBusyChange }: {
   files: File[];
   onChange: Dispatch<SetStateAction<File[]>>;

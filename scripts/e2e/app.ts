@@ -39,7 +39,7 @@ export async function startApp(env: Record<string, string>) {
   const deadline = Date.now() + 30_000;
   while (Date.now() < deadline && child.exitCode === null) {
     try {
-      await fetch(`${url}/studio-preview`, { signal: AbortSignal.timeout(2000) });
+      await fetch(`${url}/login`, { signal: AbortSignal.timeout(2000) });
       return app;
     } catch {
       await new Promise((resolve) => setTimeout(resolve, 200));

@@ -7,7 +7,7 @@ import * as schema from "../../src/db/schema";
 import { jpegSize, maxPhotoBytes, maxProductPhotos } from "../../src/lib/photo";
 import { createSessionToken, sessionCookie } from "../../src/lib/session-token";
 import { tinyJpeg } from "../tiny-jpeg";
-import { expectNoOverflow, signIn, type Context, type Scenario } from "./context";
+import { expectNoOverflow, screenshot, signIn, type Context, type Scenario } from "./context";
 import { addProduct, capture, expectGuarded, field, item } from "./products";
 
 const blobHost = "https://e2estore.public.blob.vercel-storage.com/";
@@ -59,11 +59,6 @@ async function rotated(page: Page): Promise<Upload> {
 }
 
 const broken: Upload = { name: "IMG_0001.heic", mimeType: "image/heic", buffer: Buffer.from("это не картинка") };
-
-async function screenshot(page: Page, name: string) {
-  const folder = process.env.E2E_SCREENSHOTS;
-  if (folder) await page.screenshot({ path: `${folder}/${name}.png`, fullPage: true });
-}
 
 // Миниатюры загружаются лениво: прокручиваем к каждой и ждём отрисовки.
 async function expectDrawn(page: Page, selector: string) {
@@ -446,15 +441,18 @@ export const photoScenarios: Scenario[] = [
     },
   },
   {
-    name: "выбор фото в черновиках работает",
+    name: "выбранное для нового товара фото можно убрать до создания",
     async run(context) {
-      const { app, page } = context;
-      await page.goto(`${app.url}/studio-preview`);
+      const { app, blob, page } = context;
+      const files = blob.files.size;
+      await signIn(context);
+      await page.goto(`${app.url}/admin/products/new`);
       await choose(page, [await noise(page, 900, 700, "draft.png")]);
       await page.locator(".photo-preview img[alt='draft.jpg']").waitFor();
       await expectNoOverflow(page);
       await page.locator(".photo-preview").getByRole("button", { name: "Удалить" }).click();
       await page.locator(".photo-preview").waitFor({ state: "detached" });
+      assert.equal(blob.files.size, files, "Фото отправлено до создания товара");
     },
   },
 ];
