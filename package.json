@@ -15,7 +15,10 @@
     "db:test-seed": "tsx scripts/test-seed.ts",
     "db:test-products": "tsx scripts/test-products.ts",
     "catalog:test": "tsx scripts/test-catalog.ts",
-    "neon:test": "tsx scripts/test-neon.ts"
+    "neon:test": "tsx scripts/test-neon.ts",
+    "admin:create": "tsx scripts/create-admin.ts",
+    "auth:test": "tsx scripts/test-auth.ts",
+    "e2e": "tsx scripts/e2e.ts"
   },
   "dependencies": {
     "@neon/config": "^1.20.0",
@@ -35,6 +38,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
+    "playwright-core": "^1.66.1",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3"
   },

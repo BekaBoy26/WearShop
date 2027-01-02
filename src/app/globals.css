@@ -118,6 +118,15 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.04em; margin: 0; }
 .size-option[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
 .size-option:disabled, .order-button:disabled { background: #e5e1db; color: #77716a; cursor: not-allowed; }
 .order-button { border: 0; cursor: pointer; }
+.login-card { max-width: 26rem; margin-inline: auto; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2rem; }
+.login-card h1 { margin: 0; font-size: 1.9rem; letter-spacing: -.04em; }
+.editor-form.login-card .primary-link { justify-self: stretch; border: 0; cursor: pointer; }
+.login-card .primary-link:disabled { opacity: .7; cursor: wait; }
+.form-error { margin: 0; padding: .75rem; border-radius: .7rem; background: #f6e3da; color: #8a2f1d; line-height: 1.4; }
+.admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.admin-bar nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-bar nav a { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--surface); font-weight: 700; text-decoration: none; }
+.admin-bar nav a[aria-current] { border-color: var(--accent); background: var(--accent); color: white; }
 @media (min-width: 701px) and (max-width: 1000px) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

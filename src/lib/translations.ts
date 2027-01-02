@@ -20,6 +20,13 @@ export const translations = {
     back: "Вернуться в каталог", photo: "фото", chooseSize: "Выберите размер",
     noSizes: "Нет размеров в наличии.", order: "Заказать в WhatsApp",
     noPhone: "Контакт WhatsApp магазина пока не указан.",
+    loginTitle: "Вход владельца", email: "Email", password: "Пароль", signIn: "Войти", signingIn: "Входим…",
+    loginInvalid: "Неверный email или пароль.",
+    loginNoDatabase: "База данных недоступна. Проверьте настройки сервера.",
+    loginNoSecret: "Вход не настроен на сервере. Проверьте настройки сервера.",
+    adminNavigation: "Разделы управления", adminProducts: "Товары", adminSettings: "Настройки", signOut: "Выйти",
+    adminProductsSoon: "Управление товарами появится здесь.",
+    adminSettingsSoon: "Настройки магазина появятся здесь.",
   },
   ky: {
     skipToContent: "Мазмунга өтүү",
@@ -42,6 +49,13 @@ export const translations = {
     back: "Каталогго кайтуу", photo: "сүрөт", chooseSize: "Өлчөмдү тандаңыз",
     noSizes: "Сатууда өлчөмдөр жок.", order: "WhatsApp аркылуу буйрутма берүү",
     noPhone: "Дүкөндүн WhatsApp байланышы азырынча көрсөтүлгөн эмес.",
+    loginTitle: "Ээсинин кириши", email: "Электрондук почта", password: "Сырсөз", signIn: "Кирүү", signingIn: "Кирүүдө…",
+    loginInvalid: "Электрондук почта же сырсөз туура эмес.",
+    loginNoDatabase: "Маалымат базасы жеткиликсиз. Сервердин жөндөөлөрүн текшериңиз.",
+    loginNoSecret: "Кирүү серверде жөндөлгөн эмес. Сервердин жөндөөлөрүн текшериңиз.",
+    adminNavigation: "Башкаруу бөлүмдөрү", adminProducts: "Товарлар", adminSettings: "Жөндөөлөр", signOut: "Чыгуу",
+    adminProductsSoon: "Товарларды башкаруу ушул жерде пайда болот.",
+    adminSettingsSoon: "Дүкөндүн жөндөөлөрү ушул жерде пайда болот.",
   },
 };
 export type Language = keyof typeof translations;
