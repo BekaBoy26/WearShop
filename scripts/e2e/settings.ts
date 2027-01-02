@@ -48,7 +48,7 @@ function scenario(name: string, run: Scenario["run"]): Scenario {
 }
 
 // Вместо открытия wa.me запоминаем, что страница хотела открыть.
-async function interceptOpen({ browser }: Context) {
+export async function interceptOpen({ browser }: Context) {
   await browser.addInitScript(() => {
     const opened: unknown[][] = [];
     Object.assign(window, { opened });
@@ -56,8 +56,8 @@ async function interceptOpen({ browser }: Context) {
   });
 }
 
-const opened = (page: Page) => page.evaluate(() => (window as unknown as { opened: string[][] }).opened);
-const orderButton = (page: Page) => page.locator(".product-order .order-button");
+export const opened = (page: Page) => page.evaluate(() => (window as unknown as { opened: string[][] }).opened);
+export const orderButton = (page: Page) => page.locator(".product-order .order-button");
 
 export const settingsScenarios: Scenario[] = [
   scenario("контакты из настроек видны на главной и в заказе", async (context) => {

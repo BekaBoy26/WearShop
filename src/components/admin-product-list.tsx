@@ -6,6 +6,7 @@ import { useActionState, useState } from "react";
 import { deleteProductAction, setProductHiddenAction, type ProductFailure } from "@/app/admin/products/actions";
 import type { Product } from "@/db/products";
 import { formatPrice } from "@/lib/price";
+import { sizeLabel } from "@/lib/sizes";
 import { useLanguage } from "./language";
 
 function AdminProduct({ product }: { product: Product }) {
@@ -32,7 +33,7 @@ function AdminProduct({ product }: { product: Product }) {
           {product.isHidden && <span className="hidden-label">{t.hiddenLabel}</span>}
         </p>
         <p className="sizes">{t[product.category]} · {t[product.gender]}</p>
-        <p className="sizes">{t.sizes}: {product.sizes.length ? product.sizes.join(", ") : t.unavailable}</p>
+        <p className="sizes">{t.sizes}: {product.sizes.length ? product.sizes.map((size) => sizeLabel(size, t)).join(", ") : t.unavailable}</p>
       </div>
       <div className="admin-product-actions">
         {confirming ? <>

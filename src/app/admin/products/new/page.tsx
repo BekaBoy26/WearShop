@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { ProductForm } from "@/components/product-form";
 import { Text } from "@/components/language";
 
-export const metadata: Metadata = { title: "Новый товар" };
+export const metadata: Metadata = { title: "Новый товар", description: "Добавление товара с фотографиями." };
 
 export default async function NewProductPage() {
   await requireAdmin();

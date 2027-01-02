@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getProducts } from "@/db/products";
@@ -5,6 +6,12 @@ import { getStoreSettings } from "@/db/settings";
 import { contactLinks, settingsFields } from "@/lib/settings-input";
 import { ProductCard } from "@/components/product-card";
 import { Text } from "@/components/language";
+
+export const metadata: Metadata = {
+  title: { absolute: "WearShop — одежда и обувь для всей семьи в Бишкеке" },
+  description: "Семейный магазин в Бишкеке: новинки и скидки на одежду, обувь и аксессуары, заказ в WhatsApp.",
+  alternates: { canonical: "/" },
+};
 
 export const dynamic = "force-dynamic";
 

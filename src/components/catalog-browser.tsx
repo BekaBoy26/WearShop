@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import type { Product } from "@/db/products";
 import { filterCatalog, sortCatalog, type CatalogSort } from "@/lib/catalog-filter";
+import { sizeLabel } from "@/lib/sizes";
 import { ProductCard } from "./product-card";
 import { useLanguage } from "./language";
 
@@ -56,7 +57,7 @@ export function CatalogBrowser({ products }: { products: Product[] }) {
       <label>{t.sizes}
         <select value={size} onChange={(event) => update("size", event.target.value)}>
           <option value="">{t.allSizes}</option>
-          {sizes.map((value) => <option key={value} value={value}>{value}</option>)}
+          {sizes.map((value) => <option key={value} value={value}>{sizeLabel(value, t)}</option>)}
         </select>
       </label>
       <label>{t.sort}

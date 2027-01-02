@@ -6,7 +6,7 @@ import { logDatabaseError, requireAdmin } from "@/lib/auth";
 import { AdminProductList } from "@/components/admin-product-list";
 import { Text } from "@/components/language";
 
-export const metadata: Metadata = { title: "Товары" };
+export const metadata: Metadata = { title: "Товары", description: "Список товаров: изменить, скрыть или удалить." };
 
 export default async function AdminProductsPage() {
   await requireAdmin();

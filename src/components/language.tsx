@@ -4,8 +4,11 @@ import { useEffect, useSyncExternalStore } from "react";
 import { translations, type Language, type TranslationKey } from "@/lib/translations";
 
 const key = "wearshop-language";
+// Если localStorage недоступен (приватный режим), выбор живёт в памяти вкладки.
+let unsaved: Language | null = null;
 function snapshot(): Language {
-  return localStorage.getItem(key) === "ky" ? "ky" : "ru";
+  if (unsaved) return unsaved;
+  try { return localStorage.getItem(key) === "ky" ? "ky" : "ru"; } catch { return "ru"; }
 }
 function subscribe(callback: () => void) {
   window.addEventListener("storage", callback);
@@ -26,7 +29,7 @@ export function LanguageSwitcher() {
   const { language, t } = useLanguage();
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   function change(value: Language) {
-    localStorage.setItem(key, value);
+    try { localStorage.setItem(key, value); unsaved = null; } catch { unsaved = value; }
     document.documentElement.lang = value;
     window.dispatchEvent(new Event("wearshop-language"));
   }

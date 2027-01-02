@@ -24,12 +24,14 @@ export function toSettingsDraft(values: Partial<SettingsValues> | null): Setting
 }
 
 // Международный номер хранится как + и цифры. Местный вида 0555123456 считается киргизским.
+// У киргизского номера после 996 ровно 9 цифр, ноль из записи «+996 (0) 555…» отбрасывается.
 function parsePhone(text: string) {
   if (text.length > settingsLimits.phone) return null;
   const compact = text.replace(/[\s()-]/g, "");
   if (/^0\d{9}$/.test(compact)) return `+996${compact.slice(1)}`;
-  const digits = /^\+?([1-9]\d{9,14})$/.exec(compact)?.[1];
-  return digits ? `+${digits}` : null;
+  const digits = /^\+?([1-9]\d{9,14})$/.exec(compact.replace(/^(\+?996)0(?=\d{9}$)/, "$1"))?.[1];
+  if (!digits || (digits.startsWith("996") && !/^996[1-9]\d{8}$/.test(digits))) return null;
+  return `+${digits}`;
 }
 
 // Только https без логина и порта в адресе.
@@ -44,24 +46,31 @@ function parseHttps(text: string) {
   }
 }
 
+// Ссылку на знакомый сайт часто вставляют без https://.
+function withScheme(text: string, isKnown: (host: string) => boolean) {
+  const host = /^([a-z0-9.-]+)\//i.exec(text)?.[1].toLowerCase();
+  return host && isKnown(host) ? `https://${text}` : text;
+}
+
 // Полная ссылка на профиль или имя, из которого она собирается.
 function parseProfile(text: string, hosts: string[], name: RegExp, base: string) {
   const username = text.replace(/^@/, "");
   if (name.test(username)) return base + username;
-  const url = parseHttps(text);
-  return url && url.pathname !== "/" && hosts.includes(url.hostname.replace(/^www\./, "")) ? url.href : null;
+  const isKnown = (host: string) => hosts.includes(host.replace(/^www\./, ""));
+  const url = parseHttps(withScheme(text, isKnown));
+  return url && url.pathname !== "/" && isKnown(url.hostname) ? url.href : null;
 }
 
 const mapDomains = ["2gis.kg", "2gis.ru", "2gis.com"];
+const isTwoGis = (host: string) => mapDomains.some((domain) => host === domain || host.endsWith(`.${domain}`));
 
 function parseMap(text: string) {
-  const url = parseHttps(text);
+  const url = parseHttps(withScheme(text, isTwoGis));
   if (!url) return null;
   const { hostname, pathname } = url;
-  const twoGis = mapDomains.some((domain) => hostname === domain || hostname.endsWith(`.${domain}`));
   const google = hostname === "maps.google.com" || hostname === "maps.app.goo.gl"
     || (hostname.replace(/^www\./, "") === "google.com" && /^\/maps(\/|$)/.test(pathname));
-  return twoGis || google ? url.href : null;
+  return isTwoGis(hostname) || google ? url.href : null;
 }
 
 const parsers: Record<SettingsField, (text: string) => string | null> = {

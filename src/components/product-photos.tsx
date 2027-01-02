@@ -85,7 +85,7 @@ export function ProductPhotos({ files, onChange, onBusyChange }: {
   return <fieldset className="photo-editor">
     <legend>{t.photos}</legend>
     <p className="photo-hint">{t.photoHint}</p>
-    <label>{t.choosePhotos}<input type="file" accept="image/*" multiple disabled={busy}
+    <label className="secondary-button file-button">{t.choosePhotos}<input type="file" title="" accept="image/*" multiple disabled={busy}
       onChange={(event) => { void add(event.target.files); event.target.value = ""; }} /></label>
     {busy && <p role="status">{t.processingPhotos}</p>}
     {(unreadable.length > 0 || overLimit) && <div className="form-error" role="alert">

@@ -6,7 +6,7 @@ import { toSettingsDraft } from "@/lib/settings-input";
 import { StoreSettingsEditor } from "@/components/store-settings-editor";
 import { Text } from "@/components/language";
 
-export const metadata: Metadata = { title: "Настройки" };
+export const metadata: Metadata = { title: "Настройки", description: "Контакты магазина: WhatsApp, соцсети и карта." };
 
 export default async function AdminSettingsPage() {
   await requireAdmin();

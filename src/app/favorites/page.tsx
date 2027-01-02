@@ -3,7 +3,8 @@ import { getProducts } from "@/db/products";
 import { FavoritesList } from "@/components/favorites-list";
 import { Text } from "@/components/language";
 
-export const metadata: Metadata = { title: "Избранное", description: "Сохранённые товары WearShop." };
+// Список хранится в браузере покупателя: поисковику здесь нечего показывать.
+export const metadata: Metadata = { title: "Избранное", description: "Сохранённые товары WearShop.", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
 export default async function FavoritesPage() {

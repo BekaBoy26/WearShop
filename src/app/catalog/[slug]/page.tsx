@@ -8,6 +8,7 @@ import { ProductGallery } from "@/components/product-gallery";
 import { getStoreSettings } from "@/db/settings";
 import { Text } from "@/components/language";
 import { FavoriteButton } from "@/components/favorites";
+import { openGraph } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,10 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: product.title,
     description,
+    alternates: { canonical: `/catalog/${encodeURIComponent(product.slug)}` },
     openGraph: {
+      ...openGraph,
       title: `${product.title} — WearShop`,
       description,
-      type: "website",
       ...(images.length ? { images: [{ url: images[0], alt: product.title }] } : {}),
     },
     twitter: {

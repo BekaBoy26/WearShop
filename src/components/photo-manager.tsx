@@ -69,7 +69,7 @@ export function PhotoManager({ productId, photos }: { productId: number; photos:
     <p className="photo-hint">{t.photoHint}</p>
     {photos.length ? <ul className="photo-list">{photos.map((photo, index) => <Photo key={photo.id} photo={photo} number={index + 1} />)}</ul>
       : <p>{t.noPhotos}</p>}
-    <label>{t.choosePhotos}<input type="file" accept="image/*" multiple disabled={Boolean(progress) || full}
+    <label className="secondary-button file-button">{t.choosePhotos}<input type="file" title="" accept="image/*" multiple disabled={Boolean(progress) || full}
       onChange={(event) => { void upload(event.target.files); event.target.value = ""; }} /></label>
     {full && <p>{t.errorPhotoLimit}</p>}
     {progress && <p role="status">{t.uploadingPhoto} {progress}…</p>}

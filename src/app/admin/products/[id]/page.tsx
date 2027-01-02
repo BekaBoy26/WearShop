@@ -10,7 +10,7 @@ import { ProductForm } from "@/components/product-form";
 import { PhotoManager } from "@/components/photo-manager";
 import { Text } from "@/components/language";
 
-export const metadata: Metadata = { title: "Изменить товар" };
+export const metadata: Metadata = { title: "Изменить товар", description: "Название, цена, размеры и фото товара." };
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ photos?: string | string[] }> };
 

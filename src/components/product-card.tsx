@@ -6,6 +6,7 @@ import type { Product } from "@/db/products";
 import { useLanguage } from "./language";
 import { formatPrice } from "@/lib/price";
 import { FavoriteButton } from "./favorites";
+import { sizeLabel } from "@/lib/sizes";
 
 export function ProductCard({ product }: { product: Product }) {
   const { t } = useLanguage();
@@ -22,7 +23,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="product-info">
         <h3>{product.title}</h3>
         <p className="price">{formatPrice(product.price)} {discounted && <s>{formatPrice(product.oldPrice!)}</s>}</p>
-        <p className="sizes">{t.sizes}: {product.sizes.length ? product.sizes.join(", ") : t.unavailable}</p>
+        <p className="sizes">{t.sizes}: {product.sizes.length ? product.sizes.map((size) => sizeLabel(size, t)).join(", ") : t.unavailable}</p>
       </div>
     </>
   );

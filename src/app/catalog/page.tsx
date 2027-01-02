@@ -5,7 +5,8 @@ import { Text } from "@/components/language";
 
 export const metadata: Metadata = {
   title: "Каталог",
-  description: "Одежда, обувь и аксессуары для всей семьи в Бишкеке.",
+  description: "Все товары WearShop: поиск по названию, фильтры по категории, полу и размеру, цены в сомах.",
+  alternates: { canonical: "/catalog" },
 };
 
 export const dynamic = "force-dynamic";

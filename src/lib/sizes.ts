@@ -6,3 +6,8 @@ export function standardSizes(category: string, gender: string): string[] {
   if (category === "shoes") return Array.from({ length: 20 }, (_, index) => String(index + (gender === "kids" ? 24 : 35)));
   return [];
 }
+
+// «One size» хранится в базе как есть, а на экране и в заказе пишется на языке покупателя.
+export function sizeLabel(size: string, t: { oneSize: string }) {
+  return size.toLowerCase() === "one size" ? t.oneSize : size;
+}
