@@ -1,11 +1,31 @@
 import "./load-env";
+import { createInterface } from "node:readline";
+import { Writable } from "node:stream";
 import { getDb } from "../src/db";
 import { checkAdminCredentials, upsertAdmin } from "../src/db/admins";
 
+// Пароль спрашиваем в терминале и не показываем, чтобы не хранить его в файлах.
+function askHidden(question: string): Promise<string> {
+  const muted = new Writable({ write: (_chunk, _encoding, done) => done() });
+  const input = createInterface({ input: process.stdin, output: muted, terminal: true });
+  process.stdout.write(question);
+  return new Promise((resolve) => {
+    input.question("", (answer) => {
+      input.close();
+      process.stdout.write("\n");
+      resolve(answer);
+    });
+  });
+}
+
 const email = process.env.ADMIN_EMAIL ?? "";
-const password = process.env.ADMIN_PASSWORD ?? "";
 
 try {
+  let password = process.env.ADMIN_PASSWORD ?? "";
+  if (!password && process.stdin.isTTY) {
+    password = await askHidden("Придумайте пароль (от 12 символов): ");
+    if (password !== (await askHidden("Повторите пароль: "))) throw new Error("Пароли не совпали");
+  }
   checkAdminCredentials(email, password);
   const db = getDb();
   try {
